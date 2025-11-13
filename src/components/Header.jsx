@@ -1,15 +1,15 @@
 import logo from '/logo-name.svg'
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 export default function Header() {
     const [now, setNow] = useState(new Date())
-    setInterval(() => setNow(new Date()), 1000)
+    useEffect(() => {
+        const interval = setInterval(() => setNow(new Date()), 1000);
+        return () => clearInterval(interval)
+    }, []);
+    return (<header>
+        <img src={logo} className="logo" alt={'Result'}/>
 
-    return (
-        <header>
-            <img src={logo} className="logo" alt={'Result'}/>
-
-            <span> Время сейчас: {now.toLocaleTimeString()}</span>
-        </header>
-    )
+        <span> Время сейчас: {now.toLocaleTimeString()}</span>
+    </header>)
 }

@@ -8,7 +8,6 @@ export default function DifferencesSections() {
     function handleClick(type) {
         setContentType(type)
     }
-
     return (
         <section>
             <h3>Чем мы отличаемся от других</h3>
